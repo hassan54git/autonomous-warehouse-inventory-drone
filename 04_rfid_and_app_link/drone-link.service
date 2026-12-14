@@ -1,0 +1,14 @@
+[Unit]
+Description=Warehouse drone link (RFID + telemetry to the Warehouse app)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=drone
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/bin/bash -c 'source /opt/ros/humble/setup.bash 2>/dev/null; export ROS_DOMAIN_ID=13; exec /usr/bin/python3 /home/drone/drone_link.py --service '
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
